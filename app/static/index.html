@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fake Data Demo · Fairycore</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-orbs"></div>
+
+  <header>
+    <h1>🧚‍♀️ Fake Data Demo</h1>
+    <p>Generate test data (name, email, address, phone). Download JSON/CSV, set seed and locale.</p>
+  </header>
+
+  <main class="card">
+    <form id="controls">
+      <div class="row">
+        <label>Count
+          <input type="number" name="count" min="1" max="100" value="5">
+        </label>
+        <label>Locale
+          <select name="locale">
+            <option value="tr_TR">tr_TR</option>
+            <option value="en_US">en_US</option>
+            <option value="de_DE">de_DE</option>
+            <option value="fr_FR">fr_FR</option>
+          </select>
+        </label>
+        <label>Seed (ops.)
+          <input type="number" name="seed" placeholder="örn. 42">
+        </label>
+      </div>
+
+      <fieldset class="fields">
+        <legend>Fields</legend>
+        <label><input type="checkbox" name="fields" value="id" checked> id</label>
+        <label><input type="checkbox" name="fields" value="name" checked> name</label>
+        <label><input type="checkbox" name="fields" value="email" checked> email</label>
+        <label><input type="checkbox" name="fields" value="address" checked> address</label>
+        <label><input type="checkbox" name="fields" value="phone" checked> phone</label>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Generate ✨</button>
+        <button type="button" id="copyJson" class="btn">Copy JSON</button>
+        <button type="button" id="downloadJson" class="btn">Download JSON</button>
+        <button type="button" id="downloadCsv" class="btn">Download CSV</button>
+      </div>
+    </form>
+
+    <div id="resultTabs" class="tabs">
+      <button data-tab="table" class="tab active">Tablo</button>
+      <button data-tab="json" class="tab">JSON</button>
+    </div>
+
+    <div id="view-table" class="view active">
+      <div class="table-wrap">
+        <table id="dataTable"></table>
+      </div>
+    </div>
+    <pre id="view-json" class="view code"></pre>
+
+    <footer class="footnote">
+      <a href="/docs" target="_blank">OpenAPI / Swagger</a> ·
+      <a href="https://github.com/USERNAME/fake-name-address-api" target="_blank">GitHub</a>
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
